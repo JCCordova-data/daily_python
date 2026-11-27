@@ -7,7 +7,19 @@ raw_orders = {
     "status": ["completed", "pending", "completed", "cancelled", "completed", "pending"]
 }
 
+# Transform the raw data into a DataFrame
 df_orders = pd.DataFrame(raw_orders)
 
-print(df_orders.head())
-print(df_orders.info())
+# Fill the null values of order_total into a 0.0
+df_orders["order_total"] = df_orders["order_total"].fillna(0.0)
+
+# Filter where Customer email is NaN
+df_valid_emails = df_orders[df_orders["customer_email"].notna()]
+
+# Just orders that have a "completed" status
+mask = df_orders["status"] == "completed"
+df_completed = df_orders[mask]
+
+print(df_valid_emails.head(10))
+print("")
+print(df_completed.head(10))
