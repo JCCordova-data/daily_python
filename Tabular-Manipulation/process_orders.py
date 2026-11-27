@@ -20,6 +20,12 @@ df_valid_emails = df_orders[df_orders["customer_email"].notna()]
 mask = df_orders["status"] == "completed"
 df_completed = df_orders[mask]
 
-print(df_valid_emails.head(10))
+# Total revenue by status
+df_revenue_by_status = df_orders.groupby("status")["order_total"].sum().reset_index()
+
+# How many orders there are for each state
+df_count_by_status = df_orders.groupby("status")["order_id"].count().reset_index()
+
+print(df_revenue_by_status.head(10))
 print("")
-print(df_completed.head(10))
+print(df_count_by_status.head(10))
