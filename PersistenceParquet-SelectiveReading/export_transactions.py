@@ -21,5 +21,6 @@ df_fraud_view = pd.read_parquet(
     engine="pyarrow"
 )
 
+# Printing the results
 print(df_fraud_view)
 print(df_fraud_view.info())
